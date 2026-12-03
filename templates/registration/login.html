@@ -1,0 +1,31 @@
+{% extends 'journal/base.html' %}
+{% block title %}Log in{% endblock %}
+{% block content %}
+<section class="auth-layout login-layout">
+    <div class="auth-aside">
+        <p class="eyebrow">WELCOME BACK</p>
+        <h1>Your thoughts<br>are right <em>here.</em></h1>
+        <p>Pick up where you left off. Your journal is waiting.</p>
+        <div class="aside-note"><span>✳</span><span>A little time for yourself<br>can change everything.</span></div>
+    </div>
+    <div class="auth-card">
+        <p class="eyebrow">YOUR NOTEBOOK</p>
+        <h2>Good to have you back.</h2>
+        <p class="auth-subtitle">Log in to find your space.</p>
+        <form method="post" class="stacked-form">
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% for error in field.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+                </div>
+            {% endfor %}
+            <input type="hidden" name="next" value="{{ next }}">
+            <button class="button button-dark button-full" type="submit">Log in <span aria-hidden="true">↗</span></button>
+        </form>
+        <p class="auth-switch">New to Daybook? <a href="{% url 'journal:signup' %}">Create an account</a></p>
+    </div>
+</section>
+{% endblock %}

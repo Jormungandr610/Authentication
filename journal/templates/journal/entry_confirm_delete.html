@@ -1,0 +1,15 @@
+{% extends 'journal/base.html' %}
+{% block title %}Delete entry{% endblock %}
+{% block content %}
+<section class="form-layout delete-layout">
+    <a class="back-link" href="{{ entry.get_absolute_url }}">← Keep this entry</a>
+    <p class="eyebrow">A QUICK CHECK</p>
+    <h1>Let this page <em>go?</em></h1>
+    <p class="form-intro">“{{ entry.title }}” will be permanently deleted. This can't be undone.</p>
+    <form method="post" class="form-actions">
+        {% csrf_token %}
+        <a class="button button-quiet" href="{{ entry.get_absolute_url }}">Cancel</a>
+        <button class="button button-danger" type="submit">Delete entry</button>
+    </form>
+</section>
+{% endblock %}

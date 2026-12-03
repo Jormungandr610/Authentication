@@ -1,0 +1,15 @@
+{% extends 'journal/base.html' %}
+{% block title %}{{ entry.title }}{% endblock %}
+{% block content %}
+<article class="detail-layout">
+    <a class="back-link" href="{% url 'journal:entry_list' %}">← All entries</a>
+    <p class="eyebrow">A PAGE FROM YOUR NOTEBOOK</p>
+    <p class="entry-date detail-date">Written {{ entry.created_at|date:"F j, Y" }}{% if entry.updated_at != entry.created_at %} · Updated {{ entry.updated_at|date:"F j, Y" }}{% endif %}</p>
+    <h1>{{ entry.title }}</h1>
+    <div class="detail-body">{{ entry.body|linebreaks }}</div>
+    <div class="detail-actions">
+        <a class="button button-dark" href="{% url 'journal:entry_update' entry.pk %}">Edit entry <span aria-hidden="true">↗</span></a>
+        <a class="button button-quiet" href="{% url 'journal:entry_delete' entry.pk %}">Delete</a>
+    </div>
+</article>
+{% endblock %}

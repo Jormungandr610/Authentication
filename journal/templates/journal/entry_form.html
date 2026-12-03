@@ -1,0 +1,28 @@
+{% extends 'journal/base.html' %}
+{% block title %}{% if entry %}Edit entry{% else %}New entry{% endif %}{% endblock %}
+{% block content %}
+<section class="form-layout">
+    <a class="back-link" href="{% if entry %}{{ entry.get_absolute_url }}{% else %}{% url 'journal:entry_list' %}{% endif %}">← Back to journal</a>
+    <p class="eyebrow">{% if entry %}MAKE IT YOURS{% else %}A FRESH PAGE{% endif %}</p>
+    <h1>{% if entry %}Revisit this <em>thought.</em>{% else %}What's on your <em>mind?</em>{% endif %}</h1>
+    <p class="form-intro">This space is yours. Write freely — only you can see your entries.</p>
+    <form method="post" class="entry-form">
+        {% csrf_token %}
+        {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+        <div class="field">
+            <label for="{{ form.title.id_for_label }}">Title</label>
+            {{ form.title }}
+            {% for error in form.title.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="field">
+            <label for="{{ form.body.id_for_label }}">Your entry</label>
+            {{ form.body }}
+            {% for error in form.body.errors %}<p class="field-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="form-actions">
+            <a class="button button-quiet" href="{% if entry %}{{ entry.get_absolute_url }}{% else %}{% url 'journal:entry_list' %}{% endif %}">Cancel</a>
+            <button class="button button-dark" type="submit">{% if entry %}Save changes{% else %}Save entry{% endif %} <span aria-hidden="true">↗</span></button>
+        </div>
+    </form>
+</section>
+{% endblock %}
